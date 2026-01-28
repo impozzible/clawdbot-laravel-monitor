@@ -1,0 +1,36 @@
+{
+    "name": "clawdbot/laravel-monitor",
+    "description": "Real-time error monitoring and AI-powered debugging for Laravel applications",
+    "keywords": ["laravel", "monitoring", "errors", "debugging", "ai", "clawdbot"],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Tes Sal",
+            "email": "tescointsite@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "illuminate/support": "^10.0|^11.0|^12.0",
+        "illuminate/database": "^10.0|^11.0|^12.0",
+        "illuminate/queue": "^10.0|^11.0|^12.0",
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Clawdbot\\Monitor\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Clawdbot\\Monitor\\ClawdbotMonitorServiceProvider"
+            ],
+            "aliases": {
+                "ClawdbotMonitor": "Clawdbot\\Monitor\\Facades\\ClawdbotMonitor"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
