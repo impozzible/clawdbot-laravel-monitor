@@ -161,7 +161,10 @@ return [
         // Retry failed reports
         'retries' => 3,
 
-        // Timeout for webhook requests (seconds)
-        'timeout' => 10,
+        // Timeout for webhook requests (seconds) - read timeout
+        'timeout' => env('CLAWDBOT_TIMEOUT', 30),
+
+        // Connection timeout (seconds) - time to establish connection
+        'connect_timeout' => env('CLAWDBOT_CONNECT_TIMEOUT', 10),
     ],
 ];

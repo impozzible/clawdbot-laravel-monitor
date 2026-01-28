@@ -136,8 +136,11 @@ class ClawdbotMonitor
             $signature = hash_hmac('sha256', $json, $this->webhookSecret ?? '');
 
             $response = \Illuminate\Support\Facades\Http::timeout(
-                config('clawdbot-monitor.reporting.timeout', 10)
+                config('clawdbot-monitor.reporting.timeout', 30)
             )
+                ->connectTimeout(
+                    config('clawdbot-monitor.reporting.connect_timeout', 10)
+                )
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                     'X-Clawdbot-Signature' => $signature,
